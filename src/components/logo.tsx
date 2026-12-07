@@ -6,7 +6,12 @@ import logoWordmark from '../assets/logo/wordmark.svg'
 /* Site logo — mark + wordmark, links back to the home page. */
 function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2" aria-label="Antonius Sindhu — home">
+    <Link
+      to="/"
+      viewTransition
+      className="flex items-center gap-2"
+      aria-label="Antonius Sindhu — home"
+    >
       <span className="relative size-10 shrink-0">
         <img src={logoMarkBg} alt="" width={40} height={40} className="absolute inset-0" />
         <img

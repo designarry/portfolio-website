@@ -493,3 +493,23 @@
   font-size: 2rem;
 }
 
+
+/* Page view transitions (React Router <Link viewTransition>).
+   The page cross-fades; elements sharing a view-transition-name (work covers, control panel) morph in place. */
+::view-transition-group(*) {
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

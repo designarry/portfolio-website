@@ -42,8 +42,12 @@ function Works() {
       <ul className={`grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 md:grid-cols-9 ${contentSpan}`}>
         {works.map((work) => (
           <li key={work.id} className="md:col-span-3">
-            <Link to={`/works/${work.id}`} className="group flex flex-col gap-4">
-              <span className="overflow-hidden rounded-xl">
+            <Link to={`/works/${work.id}`} viewTransition className="group flex flex-col gap-4">
+              {/* Same view-transition-name as the cover on the detail page, so it morphs between them */}
+              <span
+                className="overflow-hidden rounded-xl"
+                style={{ viewTransitionName: `work-cover-${work.id}` }}
+              >
                 <img
                   src={work.cover}
                   alt=""
@@ -73,7 +77,7 @@ function Works() {
 function Skills() {
   return (
     <section id="skills" className={contentGrid}>
-      <SectionTitle>Skills</SectionTitle>
+      <SectionTitle>Services</SectionTitle>
       <ul className={`flex flex-col gap-4 ${contentSpan}`}>
         {skills.map((skill) => (
           <li
@@ -87,16 +91,20 @@ function Skills() {
               {skill.items.join(' • ')}
             </p>
             {skill.logos.map((logo, i) => (
-              <img
+              <div
                 key={logo}
-                src={logo}
-                alt=""
-                width={750}
-                height={562}
-                className={`aspect-4/3 w-full rounded-lg object-cover sm:row-[1/span_2] sm:aspect-auto sm:h-full ${
+                className={`relative h-0 w-full self-start overflow-hidden rounded-lg pb-[75%] sm:row-[1/span_2] sm:self-center ${
                   ['sm:col-7', 'sm:col-8', 'sm:col-9'][i]
                 }`}
-              />
+              >
+                <img
+                  src={logo}
+                  alt=""
+                  width={750}
+                  height={562}
+                  className="absolute inset-0 size-full object-cover"
+                />
+              </div>
             ))}
           </li>
         ))}

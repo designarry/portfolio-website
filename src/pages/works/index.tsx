@@ -31,6 +31,7 @@ function Hero({ work }: { work: Work }) {
         width={600}
         height={403}
         className="aspect-3/2 w-full rounded-xl object-cover md:col-[5/span_7] md:row-[1/span_2]"
+        style={{ viewTransitionName: `work-cover-${work.id}` }}
       />
       {info.length > 0 && (
         <dl className="flex flex-col gap-6 self-end md:col-[1/span_3] md:row-2">
@@ -55,7 +56,7 @@ interface StorySectionProps {
 function StorySection({ title, subtitle, text }: StorySectionProps) {
   if (!subtitle && !text) return null
   return (
-    <section className={contentGrid}>
+    <section className={`${contentGrid} max-md:gap-y-4`}>
       <h2 className="self-start text-heading-h2-bold text-foreground md:col-[1/span_3]">{title}</h2>
       <div className="flex flex-col gap-3 md:col-[5/span_7]">
         {subtitle && <h3 className="text-heading-h3-semibold text-foreground">{subtitle}</h3>}
@@ -74,6 +75,7 @@ function NotFound() {
       </p>
       <Link
         to="/#works"
+        viewTransition
         className="text-heading-h4-bold text-secondary-foreground transition-colors hover:text-primary-hovered"
       >
         See all works
@@ -88,7 +90,7 @@ function WorkDetail() {
 
   return (
     <PageLayout gap="gap-24">
-      <Header />
+      <Header showIntro={false} />
       {work ? (
         <>
           <Hero work={work} />
@@ -105,6 +107,7 @@ function WorkDetail() {
             text={work.solutionText}
           />
           <StorySection title="Impact" subtitle={work.impactSubtitle} text={work.impactText} />
+          <StorySection title="Key Takeaways" subtitle={work.takeawaySubtitle} text="" />
         </>
       ) : (
         <NotFound />

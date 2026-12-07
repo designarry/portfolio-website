@@ -26,7 +26,7 @@ export const hero: Hero = {
   highlights: [
     { value: '17+ yrs', text: 'Experience across brand and UI/UX design.' },
     { value: '8+ yrs', text: 'Building B2B and B2C products across healthcare and finance.' },
-    { value: '20+', text: 'Designers mentored and led throughout my career.' },
+    { value: '20+', text: 'Brands and products designed throughout my career.' },
   ],
 }
 
@@ -68,35 +68,35 @@ export const publications: Publication[] = [
     publishedDate: 'Mar 4, 2026',
     title: 'Why Digibank’s Services Page Fails Me',
     publisher: 'Linkedin',
-    url: 'https://www.linkedin.com/',
+    url: 'https://www.linkedin.com/pulse/why-digibanks-services-page-fails-me-antonius-sindhu-widyatama-k1j5c/?trackingId=Vka0vuHWTg%2Bq9WxD6ymSVg%3D%3D',
   },
   {
     id: 2,
     publishedDate: 'Jan 29, 2026',
     title: 'The Hidden Psychology Behind a Flight Booking Experience',
     publisher: 'Linkedin',
-    url: 'https://www.linkedin.com/',
+    url: 'https://www.linkedin.com/pulse/hidden-psychology-behind-flight-booking-experience-widyatama-1zdgc/?trackingId=n7ZifPHIT%2BKYhQ%2F%2BGHDUzQ%3D%3D',
   },
   {
     id: 3,
     publishedDate: 'Jun 24, 2025',
     title: 'Why Failure is An Underrated Achievement',
     publisher: 'Medium',
-    url: 'https://medium.com/',
+    url: 'https://medium.com/@sindhu.widyatama/why-failure-is-an-underrated-achievement-7d0e5a4ac191',
   },
   {
     id: 4,
     publishedDate: 'Jun 17, 2025',
     title: 'How to Build AI Prompts That Write and Edit UX Copy Like a Pro',
     publisher: 'Medium',
-    url: 'https://medium.com/',
+    url: 'https://medium.com/@sindhu.widyatama/how-to-build-ai-prompts-that-write-and-edit-ux-copy-like-a-pro-37fd2893979f',
   },
   {
     id: 5,
     publishedDate: 'Feb 20, 2025',
     title: 'Decluttering Design System Like Marie Kondo',
     publisher: 'Medium',
-    url: 'https://medium.com/',
+    url: 'https://medium.com/@sindhu.widyatama/decluttering-design-system-like-marie-kondo-2ce4e5bb0359',
   },
 ]
 

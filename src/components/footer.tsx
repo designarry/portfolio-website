@@ -1,6 +1,6 @@
 const socialLinks = [
-  { label: 'Linkedin', href: '#' },
-  { label: 'Instagram', href: '#' },
+  { label: 'Linkedin', href: 'https://www.linkedin.com/in/sindhuwidyatama/' },
+  { label: 'Instagram', href: 'https://www.instagram.com/designary/' },
 ]
 
 const contactEmail = 'hello@antsindhu.com'

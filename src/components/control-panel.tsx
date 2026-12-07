@@ -1,6 +1,18 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 export type Theme = 'light' | 'dark'
+
+/* Dissolves between the page before and after `update` (a View Transition; see index.css).
+   Falls back to an instant change without browser support or with reduced motion. */
+function withDissolve(update: () => void) {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!document.startViewTransition || reduceMotion) {
+    update()
+    return
+  }
+  document.startViewTransition(() => flushSync(update))
+}
 
 const THEME_KEY = 'theme'
 
@@ -24,12 +36,17 @@ function useTheme() {
   }, [theme])
 
   const chooseTheme = (next: Theme) => {
+    if (next === theme) return
     try {
       localStorage.setItem(THEME_KEY, next)
     } catch {
       /* ignore */
     }
-    setTheme(next)
+    withDissolve(() => {
+      /* Toggle the class here too, so the new snapshot already has the new theme */
+      document.documentElement.classList.toggle('dark', next === 'dark')
+      setTheme(next)
+    })
   }
 
   return [theme, chooseTheme] as const
@@ -82,13 +99,19 @@ function ControlPanel({
 }) {
   const [theme, setTheme] = useTheme()
 
+  const chooseGrid = (show: boolean) => {
+    if (show === showGrid) return
+    withDissolve(() => onShowGridChange(show))
+  }
+
   return (
     /* Fixed track mirroring the page's 12-column grid (see BackgroundGrid);
        the panel is vertically centred in the viewport, in the last column */
     <div className="pointer-events-none fixed inset-x-0 top-1/2 z-50 -translate-y-1/2 mx-auto grid max-w-296 grid-cols-12 gap-4 px-4 max-md:hidden xl:px-0">
       <aside
         aria-label="Display settings"
-        className="pointer-events-auto col-start-12 flex flex-col gap-2 justify-self-center"
+        /* Named so it stays put instead of cross-fading during page view transitions */
+        className="pointer-events-auto col-start-12 flex flex-col gap-2 justify-self-center [view-transition-name:control-panel]"
       >
         <div role="group" aria-label="Theme" className={panelGroup}>
           {themeOptions.map((option) => (
@@ -106,13 +129,13 @@ function ControlPanel({
             label="Show grid"
             icon="calendar_view_week"
             pressed={showGrid}
-            onClick={() => onShowGridChange(true)}
+            onClick={() => chooseGrid(true)}
           />
           <PanelButton
             label="Hide grid"
             icon="crop_landscape"
             pressed={!showGrid}
-            onClick={() => onShowGridChange(false)}
+            onClick={() => chooseGrid(false)}
           />
         </div>
       </aside>

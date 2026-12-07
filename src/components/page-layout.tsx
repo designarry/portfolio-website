@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 import ControlPanel from './control-panel'
 
@@ -29,10 +29,11 @@ function readShowGrid() {
   }
 }
 
-/* On navigation: jump to the #hash target if there is one, otherwise to the top of the page */
+/* On navigation: jump to the #hash target if there is one, otherwise to the top of the page.
+   A layout effect, so the scroll lands before a view transition snapshots the new page. */
 function useScrollOnNavigate() {
   const { pathname, hash } = useLocation()
-  useEffect(() => {
+  useLayoutEffect(() => {
     const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
     if (target) target.scrollIntoView()
     else window.scrollTo(0, 0)
